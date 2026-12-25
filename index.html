@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeFromScratch — Build Git &amp; Systems From First Principles</title>
+  <meta name="description" content="Dark technical developer learning platform homepage concept and reusable design system centered on building Git from scratch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-glyph">&gt;_</span>
+        <span>forge<span class="muted">.dev</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#featured">Featured Track</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#design-system">Design System</a>
+        <a href="#tokens">Tokens</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="#design-system" class="btn btn-ghost btn-sm">UI Kit</a>
+        <a href="#featured" class="btn btn-primary btn-sm">Start Git Track</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="featured">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-live"><span class="dot"></span>Featured Project · Build Git in 7 Stages</div>
+          <h1>Stop reading tutorials.<br />Build real systems from scratch.</h1>
+          <p class="hero-sub">Interactive, test-driven engineering tracks where you write your own version control engine, HTTP server, SQLite clone, and bytecode VM — commit by commit.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" id="start-git">Start Building Git →</button>
+            <a href="#design-system" class="btn btn-secondary btn-lg">Inspect Design System</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Languages:</strong> Python · Go · Rust · TypeScript</span>
+            <span><strong>Format:</strong> Local CLI + automated test runner</span>
+          </div>
+        </div>
+
+        <!-- Interactive Git Track Terminal -->
+        <div class="term-card">
+          <div class="term-bar">
+            <div class="t-dots"><span></span><span></span><span></span></div>
+            <span class="term-title">~/tracks/build-your-own-git</span>
+            <span class="term-status">4 stages preview</span>
+          </div>
+          <div class="stage-tabs" role="tablist" aria-label="Git track stages">
+            <button type="button" class="stage-tab active" data-stage="0">01 init</button>
+            <button type="button" class="stage-tab" data-stage="1">02 blob</button>
+            <button type="button" class="stage-tab" data-stage="2">03 tree</button>
+            <button type="button" class="stage-tab" data-stage="3">04 commit</button>
+          </div>
+          <pre class="term-code" id="term-code"></pre>
+          <div class="term-foot">
+            <span id="term-desc">Initialize .git/objects, .git/refs, and HEAD pointer.</span>
+            <span class="pass-pill">● PASS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracks Strip -->
+    <section class="section section-border" id="tracks">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">01 · Core Tracks</span>
+          <h2>Engineering projects built from zero dependencies</h2>
+        </div>
+        <div class="track-grid">
+          <article class="track-card track-featured">
+            <div class="tc-top"><span class="tc-tag tc-tag-emerald">Featured</span><span class="tc-mono">7 stages</span></div>
+            <h3>Build Your Own Git</h3>
+            <p>Content-addressable SHA-1 object store, zlib compression, trees, commits, and clone protocol.</p>
+            <span class="tc-foot">Python · Rust · Go · TS</span>
+          </article>
+          <article class="track-card">
+            <div class="tc-top"><span class="tc-tag">Systems</span><span class="tc-mono">9 stages</span></div>
+            <h3>Build Your Own SQLite</h3>
+            <p>B-tree storage engine, page parsing, SQL tokenizer, and indexed table scans.</p>
+            <span class="tc-foot">C · Rust · Go</span>
+          </article>
+          <article class="track-card">
+            <div class="tc-top"><span class="tc-tag">Networking</span><span class="tc-mono">6 stages</span></div>
+            <h3>Build Your Own HTTP/1.1 Server</h3>
+            <p>Raw TCP sockets, request routing, persistent connections, and gzip response encoding.</p>
+            <span class="tc-foot">Python · Node · Rust</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reusable Design System Showcase -->
+    <section class="section" id="design-system">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">02 · Reusable Design System</span>
+          <h2>Core UI tokens, components &amp; interaction states</h2>
+          <p>Click any color token below to copy its CSS variable and hex value.</p>
+        </div>
+
+        <!-- Colors -->
+        <div class="ds-block">
+          <h3 class="ds-title">Color Palette Tokens</h3>
+          <div class="swatch-grid">
+            <button type="button" class="swatch" data-copy="--bg-canvas: #09090B"><span class="sw-box" style="background:#09090B"></span><strong>--bg-canvas</strong><code>#09090B</code></button>
+            <button type="button" class="swatch" data-copy="--bg-surface: #111114"><span class="sw-box" style="background:#111114"></span><strong>--bg-surface</strong><code>#111114</code></button>
+            <button type="button" class="swatch" data-copy="--bg-elevated: #18181B"><span class="sw-box" style="background:#18181B"></span><strong>--bg-elevated</strong><code>#18181B</code></button>
+            <button type="button" class="swatch" data-copy="--border-default: #27272A"><span class="sw-box" style="background:#27272A"></span><strong>--border-default</strong><code>#27272A</code></button>
+            <button type="button" class="swatch" data-copy="--accent-emerald: #10B981"><span class="sw-box" style="background:#10B981"></span><strong>--accent-emerald</strong><code>#10B981</code></button>
+            <button type="button" class="swatch" data-copy="--accent-violet: #8B5CF6"><span class="sw-box" style="background:#8B5CF6"></span><strong>--accent-violet</strong><code>#8B5CF6</code></button>
+            <button type="button" class="swatch" data-copy="--text-primary: #FAFAFA"><span class="sw-box" style="background:#FAFAFA"></span><strong>--text-primary</strong><code>#FAFAFA</code></button>
+            <button type="button" class="swatch" data-copy="--status-error: #EF4444"><span class="sw-box" style="background:#EF4444"></span><strong>--status-error</strong><code>#EF4444</code></button>
+          </div>
+          <p class="copy-toast" id="copy-toast" aria-live="polite"></p>
+        </div>
+
+        <!-- Components Matrix -->
+        <div class="ds-grid-2">
+          <div class="ds-block">
+            <h3 class="ds-title">Button Variants &amp; States</h3>
+            <div class="comp-row">
+              <button type="button" class="btn btn-primary">Primary</button>
+              <button type="button" class="btn btn-secondary">Secondary</button>
+              <button type="button" class="btn btn-ghost">Ghost</button>
+              <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            </div>
+            <h3 class="ds-title" style="margin-top:22px;">Typography Scale</h3>
+            <div class="type-list">
+              <div><code>Display / 48px / -0.03em</code><span class="t-display">Aa</span></div>
+              <div><code>Heading / 28px / -0.02em</code><span class="t-h2">Build Git</span></div>
+              <div><code>Body / 15px / 1.6</code><span class="t-body">Clean, high-contrast prose.</span></div>
+              <div><code>Mono / 13px / 1.5</code><span class="t-mono">sha1("blob 12\\0hello")</span></div>
+            </div>
+          </div>
+
+          <div class="ds-block">
+            <h3 class="ds-title">Input States</h3>
+            <div class="input-stack">
+              <label><span>Default</span><input type="text" class="ds-input" placeholder="git commit -m 'init'" /></label>
+              <label><span>Focus State</span><input type="text" class="ds-input ds-focus" value="git hash-object -w" /></label>
+              <label><span>Error State</span><input type="text" class="ds-input ds-error" value="invalid ref HEAD" /><small class="err-txt">Object hash must be 40 hex chars.</small></label>
+            </div>
+            <h3 class="ds-title" style="margin-top:20px;">Spacing &amp; Radius</h3>
+            <div class="space-row">
+              <div class="sp-chip"><span style="width:8px"></span>4–8px</div>
+              <div class="sp-chip"><span style="width:16px"></span>16px</div>
+              <div class="sp-chip"><span style="width:24px"></span>24px</div>
+              <div class="sp-chip">r-sm 6px · r-md 10px · r-lg 14px</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copyable CSS / JSON Tokens -->
+        <div class="ds-block" id="tokens">
+          <div class="ds-row-head">
+            <h3 class="ds-title">Design System Tokens (CSS Variables)</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-tokens">Copy CSS Tokens</button>
+          </div>
+          <pre class="token-pre" id="token-code">:root {
+  /* Color */
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-elevated: #18181B;
+  --border-default: #27272A;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --accent-emerald: #10B981;
+  --accent-violet: #8B5CF6;
+  --status-error: #EF4444;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing & Radius */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-pill: 999px;
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>forge.dev — Developer Learning Platform Concept &amp; Design System</span>
+      <span>Dark Technical UI · Reusable CSS Token Architecture</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
