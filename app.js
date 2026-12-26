@@ -36,18 +36,32 @@
   });
 
   const toast = document.getElementById("copy-toast");
+  async function copyText(text) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      return false;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   document.querySelectorAll(".swatch").forEach((sw) => {
-    sw.addEventListener("click", () => {
+    sw.addEventListener("click", async () => {
       const val = sw.dataset.copy;
-      navigator.clipboard?.writeText(val).catch(() => {});
-      toast.textContent = `Copied: ${val}`;
+      const ok = await copyText(val);
+      toast.textContent = ok ? `Copied: ${val}` : `Clipboard blocked. Copy manually: ${val}`;
+      toast.style.color = ok ? "var(--accent-emerald)" : "#FCA5A5";
     });
   });
 
-  document.getElementById("copy-tokens").addEventListener("click", (e) => {
+  document.getElementById("copy-tokens").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
     const txt = document.getElementById("token-code").textContent;
-    navigator.clipboard?.writeText(txt).catch(() => {});
-    e.target.textContent = "Copied!";
-    setTimeout(() => { e.target.textContent = "Copy CSS Tokens"; }, 1400);
+    const ok = await copyText(txt);
+    btn.textContent = ok ? "Copied!" : "Copy failed";
+    setTimeout(() => { btn.textContent = "Copy CSS Tokens"; }, 1600);
   });
 })();
